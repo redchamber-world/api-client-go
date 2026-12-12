@@ -24,9 +24,10 @@ type Client struct {
 	baseURL string
 	http    *resty.Client
 
-	Worlds *WorldsAPI
-	Assets *AssetsAPI
-	Store  *StoreAPI
+	Worlds   *WorldsAPI
+	Assets   *AssetsAPI
+	Store    *StoreAPI
+	Projects *ProjectsAPI
 }
 
 // NewClient creates a client.
@@ -52,7 +53,7 @@ func NewClient(apiKey string, opts *ClientOptions) (*Client, error) {
 		SetTimeout(timeout).
 		SetHeader("X-API-Key", apiKey).
 		SetHeader("Content-Type", "application/json").
-		SetHeader("User-Agent", "redchamber-go/1.1.0")
+		SetHeader("User-Agent", "redchamber-go/1.2.0")
 
 	c := &Client{
 		apiKey:  apiKey,
@@ -63,6 +64,7 @@ func NewClient(apiKey string, opts *ClientOptions) (*Client, error) {
 	c.Worlds = &WorldsAPI{client: c}
 	c.Assets = &AssetsAPI{client: c}
 	c.Store = &StoreAPI{client: c}
+	c.Projects = &ProjectsAPI{client: c}
 
 	return c, nil
 }

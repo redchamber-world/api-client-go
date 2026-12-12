@@ -55,7 +55,7 @@ func main() {
 }
 ```
 
-A call returns a pointer to one of the structs of `types.go`.
+A call returns a pointer to one of the structs of `types.go`. A call that sends a body takes it as one of those structs, by value. A field you may leave out is a pointer: `nil` leaves it out, and a `false`, `0` or `""` you set is sent.
 
 ## Authentication
 
@@ -66,6 +66,7 @@ Each call needs one of the key's scopes. The library's groups, as the API's desc
 - `client.Worlds` — Your worlds, and public world search (worlds:read)
 - `client.Assets` — Your asset library (content:read)
 - `client.Store` — Your store listings (content:read) and sales (analytics:read)
+- `client.Projects` — Import, check and publish your projects, and follow their releases (projects:write). Every call of the group needs that scope — reading a job, a check or the releases too — and the key's owner must have verified their e-mail address and age; a test key never holds it, so it is served to live keys only. The key acts as its owner: it imports new projects as theirs and publishes their own, reads and checks every project they work on, and pulls, updates from a ZIP file, sends to the review and makes live where their role in the project allows.
 
 ## Error Handling
 
